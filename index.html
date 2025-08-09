@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الأمن السيبراني | أبو نمر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                font-size: 14px;
+            }
+            header .container {
+                flex-direction: column;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 15px;
+                align-items: center;
+            }
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+            nav ul li a {
+                display: block;
+                padding: 8px 0;
+            }
+        }
+
+        .nav-banner {
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            animation: banner-glow 2s infinite alternate;
+        }
+
+        @keyframes banner-glow {
+            0% { box-shadow: 0 0 5px rgba(255, 0, 0, 0.3); }
+            100% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.7); }
+        }
+
+        .hacker-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            background: 
+                linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="15" fill="%23ff0000" font-family="monospace" font-size="10">101010</text><text x="30" y="25" fill="%23ff0000" font-family="monospace" font-size="10">010101</text><text x="50" y="35" fill="%23ff0000" font-family="monospace" font-size="10">101010</text><text x="70" y="45" fill="%23ff0000" font-family="monospace" font-size="10">010101</text><text x="20" y="55" fill="%23ff0000" font-family="monospace" font-size="10">101010</text><text x="40" y="65" fill="%23ff0000" font-family="monospace" font-size="10">010101</text><text x="60" y="75" fill="%23ff0000" font-family="monospace" font-size="10">101010</text><text x="80" y="85" fill="%23ff0000" font-family="monospace" font-size="10">010101</text></svg>');
+            animation: rain 20s linear infinite;
+        }
+
+        @keyframes rain {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 15px #ff0000, 0 0 20px #ff0000;
+            animation: flicker 1.5s infinite alternate;
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, inset 0 0 5px #ff0000, inset 0 0 10px #ff0000;
+            animation: border-flicker 2s infinite alternate;
+        }
+        
+        .hacker-text {
+            color: #ff0000;
+            text-shadow: 0 0 5px #ff0000;
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="1" height="1" x="10" y="10" fill="%2300ff00"/><rect width="1" height="1" x="20" y="20" fill="%2300ff00"/><rect width="1" height="1" x="30" y="30" fill="%2300ff00"/><rect width="1" height="1" x="40" y="40" fill="%2300ff00"/><rect width="1" height="1" x="50" y="50" fill="%2300ff00"/><rect width="1" height="1" x="60" y="60" fill="%2300ff00"/><rect width="1" height="1" x="70" y="70" fill="%2300ff00"/><rect width="1" height="1" x="80" y="80" fill="%2300ff00"/><rect width="1" height="1" x="90" y="90" fill="%2300ff00"/></svg>');
+        }
+        
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff, 0 0 20px #0ff;
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+        
+        @keyframes border-flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                box-shadow: 0 0 5px #0ff, 0 0 10px #0ff, inset 0 0 5px #0ff, inset 0 0 10px #0ff;
+            }
+            20%, 24%, 55% {
+                box-shadow: none;
+            }
+        }
+        
+        .terminal {
+            background-color: #000;
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #0f0;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+        }
+        
+        .terminal-input {
+            background: transparent;
+            border: none;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            width: 80%;
+            outline: none;
+        }
+        
+        .glow-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .glow-btn:hover {
+            box-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff;
+        }
+        
+        .hacker-card {
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+        
+        .hacker-card:hover {
+            border-color: #0ff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            transform: translateY(-5px);
+        }
+
+        #dropdown-menu {
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #0f0;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #0f0 }
+        }
+
+        /* تأثير النص المتقطع */
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 red, -2px 0 cyan; }
+            20% { text-shadow: -2px 0 red, 2px 0 cyan; }
+            40%, 100% { text-shadow: none; }
+        }
+
+        /* تأثير المطر الرقمي */
+        .binary-rain-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255,0,0,0.1),
+                rgba(255,0,0,0.1) 1px,
+                transparent 1px,
+                transparent 10px
+            );
+            animation: rain 0.5s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* تأثير الكتابة */
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        /* تأثير الأكواد العشوائية */
+        .code-char {
+            display: inline-block;
+            animation: codeFlicker 0.1s infinite alternate;
+        }
+
+        @keyframes codeFlicker {
+            0% { opacity: 0.3; transform: translateY(0); }
+            100% { opacity: 1; transform: translateY(-2px); }
+        }
+        
+        .scanner {
+            position: relative;
+            height: 3px;
+            background: #0f0;
+            animation: scan 2s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+        
+        .binary-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            background-image: linear-gradient(to bottom, transparent 0%, #000 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="15" fill="%2300ff00" font-family="monospace" font-size="10">101010</text><text x="30" y="25" fill="%2300ff00" font-family="monospace" font-size="10">010101</text><text x="50" y="35" fill="%2300ff00" font-family="monospace" font-size="10">101010</text><text x="70" y="45" fill="%2300ff00" font-family="monospace" font-size="10">010101</text><text x="20" y="55" fill="%2300ff00" font-family="monospace" font-size="10">101010</text><text x="40" y="65" fill="%2300ff00" font-family="monospace" font-size="10">010101</text><text x="60" y="75" fill="%2300ff00" font-family="monospace" font-size="10">101010</text><text x="80" y="85" fill="%2300ff00" font-family="monospace" font-size="10">010101</text></svg>');
+            animation: rain 20s linear infinite;
+        }
+        
+        @keyframes rain {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        /* أنماط جديدة للقائمة الجانبية */
+        #sidebar {
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        #sidebar ul li a {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        #sidebar ul li a:hover {
+            border-left-color: #ff0000;
+            transform: translateX(5px);
+        }
+
+        #sidebar-close {
+            transition: all 0.3s ease;
+        }
+
+        #sidebar-close:hover {
+            transform: rotate(90deg);
+            color: #ff0000;
+        }
+
+        /* أنماط جديدة لروابط التواصل الاجتماعي */
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff0000, #00ffff);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-icon:hover::before {
+            opacity: 0.3;
+        }
+
+        .social-icon i {
+            z-index: 1;
+            font-size: 18px;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .facebook { background-color: #1877f2; }
+        .instagram { background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d); }
+        .tiktok { background-color: #000; }
+
+        /* التعديلات الجديدة لمقاسات الصور */
+        .header-profile-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border: 2px solid #0ff;
+        }
+        
+        .about-profile-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border: 4px solid #0ff;
+        }
+        
+        .footer-profile-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border: 2px solid #0ff;
+        }
+
+        /* أنماط جديدة لتحميل الملفات */
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 10px 15px;
+            background-color: #1e3a8a;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-label:hover {
+            background-color: #1e40af;
+        }
+
+        .file-info {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        /* أنماط لنتائج الفحص */
+        .scan-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: rgba(30, 58, 138, 0.2);
+        }
+
+        .safe {
+            border-left: 4px solid #10b981;
+        }
+
+        .warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .danger {
+            border-left: 4px solid #ef4444;
+        }
+
+        /* أنماط لشبكة Wi-Fi */
+        .wifi-form {
+            background-color: rgba(30, 41, 59, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .wifi-input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 5px;
+            color: white;
+        }
+
+        /* أنماط لتحليل الملفات */
+        .file-analysis {
+            margin-top: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #1e293b;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #3b82f6;
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="hacker-bg"></div>
+    
+    <!-- Header -->
+    <header class="border-b border-cyan-500 py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="https://i.ibb.co/KzcBk8Rp/profile-resized-jpg.jpg" alt="صورة المطور" class="header-profile-img rounded-full mr-3">
+                    <div>
+                        <h1 class="text-xl neon-text">الأمن السيبراني</h1>
+                        <p class="text-sm text-cyan-400">المطور أبو نمر</p>
+                    </div>
+                </div>
+                
+                <!-- روابط التواصل الاجتماعي -->
+                <div class="hidden md:flex space-x-3 space-x-reverse">
+                    <a href="https://www.facebook.com/share/1bjZbupFba/?mibextid=wwXIfr" target="_blank" class="social-icon facebook" title="فيسبوك">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/2l.rq?utm_medium=copy_link" target="_blank" class="social-icon instagram" title="إنستغرام">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@2l.rq?_t=ZS-8yhcmRnA6ZU&_r=1" target="_blank" class="social-icon tiktok" title="تيك توك">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+                
+                <!-- زر القائمة الجانبية -->
+                <div class="flex items-center">
+                    <button id="sidebar-toggle" class="text-gray-400 hover:text-white ml-4 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- القائمة الجانبية -->
+    <div id="sidebar" class="fixed top-0 right-[-300px] w-64 h-full bg-gray-900 bg-opacity-95 z-50 shadow-2xl transition-all duration-300 ease-in-out border-l border-cyan-500">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-xl font-bold neon-text">القائمة</h2>
+                <button id="sidebar-close" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <nav>
+                <ul class="space-y-4">
+                    <li>
+                        <a href="#about" onclick="smoothScroll(event, '#about')" class="block py-2 px-4 text-red-400 hover:text-red-200 hover:bg-red-900 rounded transition">
+                            <i class="fas fa-globe mr-2"></i> عالم الأمن
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#tools" onclick="smoothScroll(event, '#tools')" class="block py-2 px-4 text-red-400 hover:text-red-200 hover:bg-red-900 rounded transition">
+                            <i class="fas fa-tools mr-2"></i> أدوات صيد
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#protection" onclick="smoothScroll(event, '#protection')" class="block py-2 px-4 text-red-400 hover:text-red-200 hover:bg-red-900 rounded transition">
+                            <i class="fas fa-shield-alt mr-2"></i> حماية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#ai" onclick="smoothScroll(event, '#ai')" class="block py-2 px-4 text-red-400 hover:text-red-200 hover:bg-red-900 rounded transition">
+                            <i class="fas fa-robot mr-2"></i> ذكاء صناعي
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- روابط التواصل الاجتماعي في القائمة الجانبية (للجوال) -->
+            <div class="mt-8 pt-6 border-t border-gray-700 md:hidden">
+                <h3 class="text-lg font-bold text-cyan-400 mb-4">تواصل معنا</h3>
+                <div class="flex justify-center space-x-4 space-x-reverse">
+                    <a href="https://www.facebook.com/share/1bjZbupFba/?mibextid=wwXIfr" target="_blank" class="social-icon facebook" title="فيسبوك">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/2l.rq?utm_medium=copy_link" target="_blank" class="social-icon instagram" title="إنستغرام">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@2l.rq?_t=ZS-8yhcmRnA6ZU&_r=1" target="_blank" class="social-icon tiktok" title="تيك توك">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="py-20 relative overflow-hidden hero-section">
+        <div class="container mx-auto px-4 text-center">
+            <div class="relative inline-block">
+                <h1 class="text-3xl md:text-5xl font-bold mb-6 neon-text" id="animated-title"></h1>
+            </div>
+            <div class="binary-rain-overlay"></div>
+            <p class="text-base md:text-xl text-cyan-300 mb-8 max-w-2xl mx-auto px-4">استكشف عالم القرصنة الأخلاقية وتعلم كيفية حماية نفسك من التهديدات السيبرانية</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 px-4">
+                <a href="#tools" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 md:py-3 md:px-6 rounded-full glow-btn transition text-sm md:text-base">استكشف الأدوات</a>
+                <a href="#protection" class="bg-transparent border-2 border-red-500 text-red-400 hover:bg-red-900 hover:text-white font-bold py-2 px-4 md:py-3 md:px-6 rounded-full glow-btn transition text-sm md:text-base">تعلم الحماية</a>
+            </div>
+        </div>
+        <div class="scanner absolute bottom-0 left-0 w-full"></div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-black bg-opacity-70 backdrop-blur-sm">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 text-center neon-text">عن الموقع</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-gray-300 mb-4">هذا الموقع مخصص لتعليم الأمن السيبراني والقرصنة الأخلاقية. نقدم لك الأدوات والمعرفة اللازمة لفهم كيفية عمل الهجمات السيبرانية وكيفية الدفاع ضدها.</p>
+                    <p class="text-gray-300 mb-4">تم تطوير هذا الموقع بواسطة المطور أبو نمر، خبير في مجال الأمن السيبراني مع سنوات من الخبرة في مجال الحماية من التهديدات الإلكترونية.</p>
+                    <p class="text-gray-300">ستجد هنا كل ما تحتاجه لبدء رحلتك في عالم الأمن السيبراني، من الأدوات العملية إلى النصائح الأمنية.</p>
+                </div>
+                <div class="flex justify-center">
+                    <div class="relative">
+                        <img src="https://i.ibb.co/KzcBk8Rp/profile-resized-jpg.jpg" alt="صورة المطور" class="about-profile-img rounded-full">
+                        <div class="absolute -bottom-5 left-0 right-0 text-center">
+                            <span class="bg-cyan-900 text-cyan-100 px-4 py-2 rounded-full">المطور أبو نمر</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Hacking Tools Section -->
+    <section id="tools" class="py-16 bg-gray-900 bg-opacity-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center neon-text">أدوات القرصنة والتجارب</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
+                <!-- Tool 1 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="text-cyan-400 text-2xl mb-4">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">ماسح البورتات</h3>
+                    <p class="text-gray-300 mb-4">أداة لفحص المنافذ المفتوحة على أي عنوان IP واكتشاف الثغرات الأمنية.</p>
+                    <button onclick="runPortScanner()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">تجربة الأداة</button>
+                </div>
+                
+                <!-- Tool 2 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="text-cyan-400 text-2xl mb-4">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">كاسر كلمات المرور</h3>
+                    <p class="text-gray-300 mb-4">محاكاة لكيفية اختراق كلمات المرور باستخدام هجمات القوة الغاشمة.</p>
+                    <button onclick="runPasswordCracker()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">تجربة الأداة</button>
+                </div>
+                
+                <!-- Tool 3 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="text-cyan-400 text-2xl mb-4">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">محلل حركة المرور</h3>
+                    <p class="text-gray-300 mb-4">أداة لمراقبة وتحليل حركة المرور على الشبكة لاكتشاف الأنشطة المشبوهة.</p>
+                    <button onclick="runTrafficAnalyzer()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">تجربة الأداة</button>
+                </div>
+                
+                <!-- Tool 4 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="text-cyan-400 text-2xl mb-4">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">محلل التصيد</h3>
+                    <p class="text-gray-300 mb-4">اكتشف رسائل البريد الإلكتروني التصيدية وتعلم كيفية التعرف عليها.</p>
+                    <button onclick="runPhishingAnalyzer()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">تجربة الأداة</button>
+                </div>
+                
+                <!-- Tool 5 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="text-cyan-400 text-2xl mb-4">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">محلل الثغرات</h3>
+                    <p class="text-gray-300 mb-4">اكتشف الثغرات الأمنية في الأكواد البرمجية وتعلم كيفية إصلاحها.</p>
+                    <button onclick="runVulnerabilityScanner()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">تجربة الأداة</button>
+                </div>
+                
+                <!-- Tool 6 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="text-cyan-400 text-2xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">محاكي جدار الحماية</h3>
+                    <p class="text-gray-300 mb-4">تعرف على كيفية عمل جدران الحماية وكيفية تكوينها لحماية شبكتك.</p>
+                    <button onclick="runFirewallSimulator()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">تجربة الأداة</button>
+                </div>
+            </div>
+            
+            <!-- Terminal Demo -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold mb-6 text-center neon-text">وحدة التحكم الافتراضية</h3>
+                <div class="terminal mx-auto w-full md:max-w-2xl lg:max-w-4xl" id="terminal">
+                    <div id="terminal-output">
+                        <p class="hacker-text">> نظام الأمن السيبراني - الإصدار 2.4.1</p>
+                        <p class="hacker-text">> تم التحميل بنجاح</p>
+                        <p class="hacker-text">> اكتب "مساعدة" لعرض الأوامر المتاحة</p>
+                        <p class="hacker-text">></p>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="hacker-text mr-2">></span>
+                        <input type="text" class="terminal-input" id="terminal-input" placeholder="اكتب أمراً..." onkeypress="handleTerminalCommand(event)">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Cybersecurity Basics Section -->
+    <section id="basics" class="py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center neon-text">أساسيات الأمن السيبراني</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Concept 1 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">مبادئ الأمن السيبراني</h3>
+                    <ul class="text-gray-300 list-disc list-inside space-y-2">
+                        <li>حماية البيانات السرية (Confidentiality)</li>
+                        <li>الحفاظ على سلامة المعلومات (Integrity)</li>
+                        <li>ضمان توفر الخدمات (Availability)</li>
+                        <li>المصادقة والتحقق (Authentication)</li>
+                        <li>عدم الإنكار (Non-repudiation)</li>
+                        <li>التحكم في الوصول (Access Control)</li>
+                    </ul>
+                </div>
+                
+                <!-- Concept 2 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">أنواع التهديدات</h3>
+                    <ul class="text-gray-300 list-disc list-inside space-y-2">
+                        <li>البرمجيات الخبيثة (فيروسات، ديدان، أحصنة طروادة، برمجيات الفدية)</li>
+                        <li>هجمات التصيد الاحتيالي والهندسة الاجتماعية</li>
+                        <li>هجمات حجب الخدمة الموزعة (DDoS)</li>
+                        <li>هجمات حقن SQL واستغلال الثغرات الأمنية</li>
+                        <li>هجمات الوسيط (Man-in-the-Middle)</li>
+                        <li>هجمات القوة الغاشمة لكلمات المرور</li>
+                        <li>استغلال الثغرات في أنظمة التشغيل والتطبيقات</li>
+                    </ul>
+                </div>
+                
+                <!-- Concept 3 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">طبقات الحماية</h3>
+                    <ul class="text-gray-300 list-disc list-inside space-y-2">
+                        <li>جدران الحماية (Firewalls)</li>
+                        <li>أنظمة كشف التسلل (IDS)</li>
+                        <li>التشفير (Encryption)</li>
+                        <li>النسخ الاحتياطي</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protection Section -->
+    <section id="protection" class="py-16 bg-black bg-opacity-70 backdrop-blur-sm">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center neon-text">الحماية السيبرانية</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Protection Tip 1 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="flex items-center mb-4">
+                        <div class="text-cyan-400 text-2xl mr-3">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cyan-300">إدارة الهوية والوصول</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">إجراءات حماية الحسابات:</p>
+                    <ul class="text-gray-300 list-disc list-inside mb-4">
+                        <li>استخدم كلمات مرور معقدة (14+ حرف) أو عبارات مرور</li>
+                        <li>استخدم مدير كلمات مرور مثل Bitwarden أو KeePass</li>
+                        <li>فعّل المصادقة الثنائية (2FA) باستخدام تطبيقات مثل Google Authenticator</li>
+                        <li>طبق مبدأ أقل صلاحية (Least Privilege)</li>
+                        <li>استخدم مصادقة متعددة العوامل (MFA) للحسابات المهمة</li>
+                        <li>راجع أذونات الوصول بانتظام</li>
+                    </ul>
+                    <button onclick="testPasswordStrength()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">اختبر قوة كلمة المرور</button>
+                </div>
+                
+                <!-- Protection Tip 2 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="flex items-center mb-4">
+                        <div class="text-cyan-400 text-2xl mr-3">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cyan-300">المصادقة الثنائية</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">تفعيل المصادقة الثنائية (2FA) يضيف طبقة حماية إضافية لحساباتك. حتى إذا تم اختراق كلمة المرور الخاصة بك، لن يتمكن المهاجم من الوصول إلا إذا كان لديه رمز المصادقة الثاني.</p>
+                    <div class="flex items-center">
+                        <div class="text-cyan-400 text-xl mr-2">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <p class="text-gray-300">استخدم تطبيقات مثل Google Authenticator أو Authy</p>
+                    </div>
+                </div>
+                
+                <!-- Protection Tip 3 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="flex items-center mb-4">
+                        <div class="text-cyan-400 text-2xl mr-3">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cyan-300">حماية من البرمجيات الخبيثة</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">نصائح لحماية جهازك من الفيروسات والبرمجيات الخبيثة:</p>
+                    <ul class="text-gray-300 list-disc list-inside mb-4">
+                        <li>تثبيت برنامج مكافحة فيروسات موثوق</li>
+                        <li>تحديث نظام التشغيل والبرامج بانتظام</li>
+                        <li>عدم تحميل ملفات من مصادر غير موثوقة</li>
+                        <li>الحذر من المرفقات في البريد الإلكتروني</li>
+                    </ul>
+                    <button onclick="runMalwareScan()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">مسح ضوئي افتراضي</button>
+                </div>
+                
+                <!-- Protection Tip 4 -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="flex items-center mb-4">
+                        <div class="text-cyan-400 text-2xl mr-3">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cyan-300">أمان الشبكة والاستجابة للحوادث</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">إجراءات أمن الشبكة والاستجابة:</p>
+                    <ul class="text-gray-300 list-disc list-inside mb-4">
+                        <li>استخدم جدار حماية (Firewall) وتأكد من تكوينه بشكل صحيح</li>
+                        <li>شبّك نظام كشف التسلل (IDS) و/أو منع التسلل (IPS)</li>
+                        <li>سجّل وحلل سجلات الشبكة (Logs) بانتظام</li>
+                        <li>ضع خطة استجابة للحوادث تشمل:
+                            <ul class="list-circle list-inside ml-4">
+                                <li>التحديد (Identification)</li>
+                                <li>الاحتواء (Containment)</li>
+                                <li>الإزالة (Eradication)</li>
+                                <li>الاسترداد (Recovery)</li>
+                                <li>الدروس المستفادة (Lessons Learned)</li>
+                            </ul>
+                        </li>
+                        <li>حافظ على نسخ احتياطية آمنة ومشفرة</li>
+                    </ul>
+                    <div id="wifi-check-section">
+                        <button onclick="showWifiForm()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded glow-btn transition">فحص أمان الشبكة</button>
+                        <div id="wifi-form" class="wifi-form hidden">
+                            <h4 class="text-lg font-bold text-cyan-300 mb-4">أدخل بيانات شبكة Wi-Fi</h4>
+                            <input type="text" id="wifi-ssid" class="wifi-input" placeholder="اسم الشبكة (SSID)">
+                            <input type="password" id="wifi-password" class="wifi-input" placeholder="كلمة مرور Wi-Fi">
+                            <button onclick="checkWifiSecurity()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-6 rounded glow-btn transition w-full">فحص الأمان</button>
+                        </div>
+                        <div id="wifi-result" class="scan-result hidden"></div>
+                    </div>
+                </div>
+
+                <!-- File Checker Section -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="flex items-center mb-4">
+                        <div class="text-cyan-400 text-2xl mr-3">
+                            <i class="fas fa-file-shield"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cyan-300">فحص الملفات والتطبيقات</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">يمكنك هنا فحص الملفات والتطبيقات (APK للاندرويد أو IPA للايفون) لاكتشاف أي تهديدات أمنية:</p>
+                    
+                    <div class="file-upload">
+                        <label for="file-upload-input" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt mr-2"></i> اختر ملفًا للفحص
+                        </label>
+                        <input type="file" id="file-upload-input" class="file-upload-input" accept=".apk,.ipa,.exe,.dmg,.zip,.rar">
+                        <div id="file-info" class="file-info">لم يتم اختيار أي ملف</div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label class="text-gray-300">
+                            <input type="checkbox" id="agree-terms" class="mr-2">
+                            أوافق على شروط الاستخدام وأتفهم أن الملف سيرسل إلى خوادمنا للفحص
+                        </label>
+                    </div>
+                    
+                    <button onclick="scanUploadedFile()" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-6 rounded-lg glow-btn transition flex items-center mx-auto mt-6" disabled id="scan-btn">
+                        <i class="fas fa-search mr-2"></i> فحص الملف
+                    </button>
+                    
+                    <div id="file-scan-result" class="file-analysis hidden">
+                        <h4 class="text-lg font-bold text-cyan-300 mb-4">نتيجة الفحص:</h4>
+                        <div class="progress-bar">
+                            <div id="scan-progress" class="progress"></div>
+                        </div>
+                        <div id="scan-details" class="mt-4 text-gray-300"></div>
+                        <div id="scan-result" class="scan-result mt-4"></div>
+                    </div>
+                </div>
+
+                <!-- Link Checker Section -->
+                <div class="bg-gray-800 rounded-lg p-6 hacker-card">
+                    <div class="flex items-center mb-4">
+                        <div class="text-cyan-400 text-2xl mr-3">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cyan-300">فحص الروابط المشبوهة</h3>
+                    </div>
+                    <div class="mb-6">
+                        <label for="link-to-check" class="block text-cyan-300 mb-2">أدخل الرابط الذي تريد فحصه:</label>
+                        <input type="url" id="link-to-check" placeholder="https://example.com" class="w-full bg-gray-600 border border-gray-500 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                    
+                    <button onclick="checkLink()" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-6 rounded-lg glow-btn transition flex items-center mx-auto">
+                        <i class="fas fa-search mr-2"></i> فحص الرابط
+                    </button>
+                    
+                    <div id="link-check-result" class="mt-6 bg-gray-600 rounded-lg p-4 hidden">
+                        <div class="flex items-start">
+                            <div class="text-cyan-400 text-xl mr-3">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-cyan-300">نتيجة الفحص:</h4>
+                                <p id="link-result-text" class="text-gray-300 mt-2"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Security Quiz -->
+            <div class="mt-16 bg-gray-800 rounded-lg p-8 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center neon-text">اختبار الأمن السيبراني</h3>
+                <div id="quiz-container">
+                    <div id="quiz-question" class="text-xl text-cyan-300 mb-6">س1: ما هي أفضل طريقة لحماية حساباتك على الإنترنت؟</div>
+                    <div id="quiz-options" class="grid md:grid-cols-2 gap-4">
+                        <button onclick="checkQuizAnswer(1, this)" class="bg-gray-700 hover:bg-gray-600 text-white py-3 px-6 rounded transition">استخدام نفس كلمة المرور لجميع الحسابات</button>
+                        <button onclick="checkQuizAnswer(2, this)" class="bg-gray-700 hover:bg-gray-600 text-white py-3 px-6 rounded transition">استخدام كلمات مرور قوية وفريدة لكل حساب</button>
+                        <button onclick="checkQuizAnswer(3, this)" class="bg-gray-700 hover:bg-gray-600 text-white py-3 px-6 rounded transition">كتابة كلمات المرور على ورقة وحفظها في الدرج</button>
+                        <button onclick="checkQuizAnswer(4, this)" class="bg-gray-700 hover:bg-gray-600 text-white py-3 px-6 rounded transition">استخدام كلمات مرور بسيطة يسهل تذكرها</button>
+                    </div>
+                    <div id="quiz-result" class="mt-6 text-center text-xl hidden"></div>
+                    <div class="text-center mt-6">
+                        <button onclick="nextQuizQuestion()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-6 rounded glow-btn transition hidden" id="next-quiz-btn">السؤال التالي</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Learning Path Section -->
+    <section id="learning" class="py-16 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center neon-text">المسار التعليمي في الأمن السيبراني</h2>
+            
+            <div class="space-y-8 max-w-4xl mx-auto">
+                <!-- Level 1 -->
+                <div class="bg-gray-700 rounded-lg p-6 hacker-card">
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">المستوى المبتدئ</h3>
+                    <ul class="text-gray-300 list-disc list-inside space-y-2">
+                        <li>مقدمة في الشبكات وأنظمة التشغيل</li>
+                        <li>أساسيات أمن المعلومات</li>
+                        <li>حماية الحسابات وكلمات المرور</li>
+                        <li>التعرف على التهديدات الأساسية</li>
+                    </ul>
+                </div>
+                
+                <!-- Level 2 -->
+                <div class="bg-gray-700 rounded-lg p-6 hacker-card">
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">المستوى المتوسط</h3>
+                    <ul class="text-gray-300 list-disc list-inside space-y-2">
+                        <li>أدوات تحليل الشبكات (Wireshark, Nmap)</li>
+                        <li>تحليل البرمجيات الخبيثة</li>
+                        <li>اختبار الاختراق الأخلاقي</li>
+                        <li>تأمين الأنظمة والشبكات</li>
+                    </ul>
+                </div>
+                
+                <!-- Level 3 -->
+                <div class="bg-gray-700 rounded-lg p-6 hacker-card">
+                    <h3 class="text-xl font-bold mb-3 text-cyan-300">المستوى المتقدم</h3>
+                    <ul class="text-gray-300 list-disc list-inside space-y-2">
+                        <li>تحليل الثغرات الأمنية</li>
+                        <li>الاستجابة للحوادث الأمنية</li>
+                        <li>التشفير المتقدم</li>
+                        <li>أمن تطبيقات الويب</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section id="ai" class="py-16 bg-gray-900 bg-opacity-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center neon-text">مساعد الذكاء الاصطناعي للأمن السيبراني</h2>
+            
+            <div class="bg-gray-800 rounded-lg p-6 max-w-4xl mx-auto">
+                <div class="flex items-center mb-6">
+                    <div class="text-cyan-400 text-3xl mr-3">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-cyan-300">اطرح سؤالاً حول الأمن السيبراني</h3>
+                </div>
+                
+                <div class="mb-6">
+                    <input type="text" id="ai-question" placeholder="ما هو التصيد الإلكتروني؟ كيف أحمي نفسي منه؟" class="w-full bg-gray-700 border border-gray-600 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-cyan-500">
+                </div>
+                
+                <button onclick="askAI()" class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-6 rounded-lg glow-btn transition flex items-center mx-auto">
+                    <i class="fas fa-paper-plane mr-2"></i> إرسال السؤال
+                </button>
+                
+                <div id="ai-response" class="mt-6 bg-gray-700 rounded-lg p-4 hidden">
+                    <div class="flex items-start mb-3">
+                        <div class="text-cyan-400 text-xl mr-3">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-cyan-300">إجابة المساعد:</h4>
+                            <p id="ai-response-text" class="text-gray-300 mt-2"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Common Questions -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold mb-6 text-center neon-text">أسئلة شائعة</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto px-4">
+                    <button onclick="loadCommonQuestion(1); askAI();" class="bg-gray-800 hover:bg-gray-700 text-left text-gray-300 py-3 px-6 rounded-lg transition hacker-card">
+                        ما هو التصيد الإلكتروني؟ كيف أحمي نفسي منه؟
+                    </button>
+                    <button onclick="loadCommonQuestion(2); askAI();" class="bg-gray-800 hover:bg-gray-700 text-left text-gray-300 py-3 px-6 rounded-lg transition hacker-card">
+                        كيف أعرف إذا كان جهازي مصاباً ببرمجية خبيثة؟
+                    </button>
+                    <button onclick="loadCommonQuestion(3); askAI();" class="bg-gray-800 hover:bg-gray-700 text-left text-gray-300 py-3 px-6 rounded-lg transition hacker-card">
+                        ما هي أفضل طريقة لإنشاء كلمات مرور قوية؟
+                    </button>
+                    <button onclick="loadCommonQuestion(4); askAI();" class="bg-gray-800 hover:bg-gray-700 text-left text-gray-300 py-3 px-6 rounded-lg transition hacker-card">
+                        كيف أحمي شبكتي المنزلية من المتسللين؟
+                    </button>
+                    <button onclick="loadCommonQuestion(5); askAI();" class="bg-gray-800 hover:bg-gray-700 text-left text-gray-300 py-3 px-6 rounded-lg transition hacker-card">
+                        ما هي المصادقة الثنائية ولماذا هي مهمة؟
+                    </button>
+                    <button onclick="loadCommonQuestion(6); askAI();" class="bg-gray-800 hover:bg-gray-700 text-left text-gray-300 py-3 px-6 rounded-lg transition hacker-card">
+                        كيف أتعرف على رسائل البريد الإلكتروني الاحتيالية؟
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Legal Disclaimer -->
+    <section class="py-8 bg-red-900 bg-opacity-20">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold mb-4 text-red-400">تحذيرات هامة</h3>
+            <p class="text-gray-300 mb-4">
+                جميع الأدوات والمعلومات هنا لأغراض تعليمية فقط. الاختراق غير القانوني جريمة يعاقب عليها القانون.
+                لا تستخدم هذه المعلومات إلا في اختبارات اختراق مرخصة أو بموافقة كتابية من مالك النظام.
+            </p>
+            <p class="text-yellow-300 font-bold">
+                ملاحظة: الرسائل التي تظهر لك مثل "تمت هجمة" أو "شبكتك مخترقة" بدون دليل واضح هي في الغالب رسائل كاذبة تهدف إلى تخويفك.
+                لا تتفاعل مع هذه الرسائل ولا تقدم أي معلومات شخصية. تحقق دائمًا من مصادر المعلومات الأمنية الموثوقة.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <img src="https://i.ibb.co/KzcBk8Rp/profile-resized-jpg.jpg" alt="صورة المطور" class="footer-profile-img rounded-full mr-3">
+                    <div>
+                        <p class="text-cyan-400">الأمن السيبراني</p>
+                        <p class="text-sm text-gray-400">المطور أبو نمر</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4 space-x-reverse">
+                    <a href="https://www.facebook.com/share/1bjZbupFba/?mibextid=wwXIfr" target="_blank" class="social-icon facebook" title="فيسبوك">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com/2l.rq?utm_medium=copy_link" target="_blank" class="social-icon instagram" title="إنستغرام">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@2l.rq?_t=ZS-8yhcmRnA6ZU&_r=1" target="_blank" class="social-icon tiktok" title="تيك توك">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-6 text-center text-gray-500 text-sm">
+                <p>© 2023 جميع الحقوق محفوظة | موقع الأمن السيبراني</p>
+                <p class="mt-2">هذا الموقع لأغراض تعليمية فقط. لا نتحمل مسؤولية أي استخدام غير قانوني للمعلومات المقدمة.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // دالة التمرير السلس
+        function smoothScroll(event, targetId) {
+            event.preventDefault();
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // تأثير العنوان المتحرك
+        function animateTitle() {
+            const title = document.getElementById('animated-title');
+            const text = "مرحباً في عالم الأمن السيبراني";
+            title.innerHTML = '';
+            
+            // إنشاء عنصر واحد للنص مع تأثيرات متحركة
+            const textElement = document.createElement('div');
+            textElement.textContent = text;
+            textElement.className = 'animated-text';
+            textElement.style.cssText = `
+                display: inline-block;
+                position: relative;
+                font-size: 2.5rem;
+                font-weight: bold;
+                background: linear-gradient(90deg, #ff0000, #000000, #ff0000);
+                background-size: 200% auto;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                animation: gradient 3s linear infinite;
+                text-shadow: 0 0 5px rgba(255,0,0,0.5), 0 0 10px rgba(255,0,0,0.3);
+            `;
+            title.appendChild(textElement);
+
+            // إضافة شريط مسح متحرك
+            const scanner = document.createElement('div');
+            scanner.className = 'scanner-line';
+            title.appendChild(scanner);
+
+            // إضافة أنماط CSS ديناميكية
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes gradient {
+                    0% { background-position: 0% center; }
+                    100% { background-position: 200% center; }
+                }
+                .scanner-line {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 2px;
+                    background: linear-gradient(90deg, transparent, #0ff, transparent);
+                    animation: scanner 3s linear infinite;
+                    opacity: 0.7;
+                }
+                @keyframes scanner {
+                    0% { top: 0%; }
+                    50% { top: 100%; }
+                    100% { top: 0%; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // التحكم في القائمة الجانبية
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+            document.getElementById('sidebar').style.right = '0';
+            document.getElementById('sidebar').style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.7)';
+        });
+
+        document.getElementById('sidebar-close').addEventListener('click', function() {
+            document.getElementById('sidebar').style.right = '-300px';
+            document.getElementById('sidebar').style.boxShadow = 'none';
+        });
+
+        // لإغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('sidebar-toggle');
+            
+            if (!sidebar.contains(event.target) && event.target !== toggleBtn && !toggleBtn.contains(event.target)) {
+                sidebar.style.right = '-300px';
+                sidebar.style.boxShadow = 'none';
+            }
+        });
+
+        // تشغيل تأثيرات الصفحة عند التحميل
+        window.onload = function() {
+            animateTitle();
+            
+            // إنشاء أكواد عشوائية تظهر وتختفي
+            setInterval(() => {
+                const codes = ['01001010', '11010101', '00110011', '10101010', '11100011'];
+                const randomCode = codes[Math.floor(Math.random() * codes.length)];
+                const codeElement = document.createElement('div');
+                codeElement.textContent = randomCode;
+                codeElement.className = 'absolute text-green-400 opacity-70 text-xs';
+                codeElement.style.left = `${Math.random() * 100}%`;
+                codeElement.style.top = `${Math.random() * 100}%`;
+                document.querySelector('.hero-section').appendChild(codeElement);
+                
+                setTimeout(() => {
+                    codeElement.remove();
+                }, 2000);
+            }, 300);
+
+            // إعداد مستمع لتحميل الملفات
+            document.getElementById('file-upload-input').addEventListener('change', function(e) {
+                const fileInfo = document.getElementById('file-info');
+                const scanBtn = document.getElementById('scan-btn');
+                
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    fileInfo.innerHTML = `
+                        <i class="fas fa-file-alt mr-2"></i>
+                        ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)
+                    `;
+                    scanBtn.disabled = !document.getElementById('agree-terms').checked;
+                } else {
+                    fileInfo.textContent = 'لم يتم اختيار أي ملف';
+                    scanBtn.disabled = true;
+                }
+            });
+
+            // إعداد مستخدم لموافقة الشروط
+            document.getElementById('agree-terms').addEventListener('change', function() {
+                const scanBtn = document.getElementById('scan-btn');
+                scanBtn.disabled = !this.checked || document.getElementById('file-upload-input').files.length === 0;
+            });
+        };
+
+        // Terminal functionality
+        function handleTerminalCommand(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('terminal-input');
+                const command = input.value.toLowerCase();
+                const output = document.getElementById('terminal-output');
+                
+                // Add user command to output
+                output.innerHTML += `<p class="hacker-text">> ${input.value}</p>`;
+                
+                // Process command
+                let response = '';
+                switch(command) {
+                    case 'مساعدة':
+                    case 'help':
+                        response = `<p class="hacker-text">الأوامر المتاحة:</p>
+                                   <p class="hacker-text">- مسح: فحص المنافذ</p>
+                                   <p class="hacker-text">- حماية: نصائح الأمان</p>
+                                   <p class="hacker-text">- اختراق: محاكاة اختراق</p>
+                                   <p class="hacker-text">- مساعدة: عرض هذه القائمة</p>`;
+                        break;
+                    case 'مسح':
+                    case 'scan':
+                        response = `<p class="hacker-text">جارٍ فحص المنافذ...</p>
+                                   <p class="hacker-text">النتيجة: هذا مجرد محاكاة تعليمية</p>
+                                   <p class="hacker-text">في الواقع، فحص المنافذ يتطلب:</p>
+                                   <p class="hacker-text">1. إذن مسبق من مالك النظام</p>
+                                   <p class="hacker-text">2. أدوات متخصصة مثل Nmap</p>
+                                   <p class="hacker-text">3. معرفة قانونية لتجنب المشاكل</p>`;
+                        break;
+                    case 'حماية':
+                    case 'protect':
+                        response = `<p class="hacker-text">نصائح الأمان الأساسية:</p>
+                                   <p class="hacker-text">1. استخدم كلمات مرور قوية</p>
+                                   <p class="hacker-text">2. فعّل المصادقة الثنائية</p>
+                                   <p class="hacker-text">3. حافظ على تحديث برامجك</p>
+                                   <p class="hacker-text">4. احذر من رسائل التصيد</p>`;
+                        break;
+                    case 'اختراق':
+                    case 'hack':
+                        response = `<p class="hacker-text">جاري محاكاة اختراق...</p>
+                                   <p class="hacker-text">0%...10%...25%...50%...75%...90%...</p>
+                                   <p class="hacker-text">تم إيقاف الاختراق! نظامك محمي جيداً.</p>`;
+                        break;
+                    case 'clear':
+                        output.innerHTML = '';
+                        input.value = '';
+                        return;
+                    default:
+                        response = `<p class="hacker-text">أمر غير معروف. اكتب "مساعدة" لعرض الأوامر المتاحة</p>`;
+                }
+                
+                output.innerHTML += response;
+                output.innerHTML += `<p class="hacker-text">></p>`;
+                input.value = '';
+                
+                // Scroll to bottom
+                const terminal = document.getElementById('terminal');
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+        }
+        
+        // Tool demo functions
+        function runPortScanner() {
+            alert('جارٍ فحص المنافذ...\n\nملاحظة: هذا محاكاة تعليمية فقط\n\nفي البيئة الحقيقية:\n1. فحص المنافذ بدون إذن هو عمل غير قانوني\n2. تستخدم أدوات مثل Nmap, Masscan, Zmap\n3. يجب أن يكون لديك إذن كتابي من مالك النظام\n\nإرشادات أخلاقية:\n- استخدم nmap -sV -T4 [IP] لفحص المنافذ الأساسية\n- استخدم --script vulners للكشف عن الثغرات المعروفة\n- استخدم -O لاكتشاف نظام التشغيل\n- سجل جميع نتائج الفحص للتوثيق\n\nتحذير: أي فحص بدون إذن قد يعرضك للمساءلة القانونية');
+        }
+        
+        function runPasswordCracker() {
+            const password = prompt('أدخل كلمة مرور لاختبار قوتها:');
+            if (password) {
+                let strength = 'ضعيفة جداً';
+                let timeToCrack = 'أقل من ثانية';
+                
+                if (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) {
+                    strength = 'قوية جداً';
+                    timeToCrack = 'عدة سنوات';
+                } else if (password.length >= 8 && (/[A-Z]/.test(password) || /[0-9]/.test(password))) {
+                    strength = 'متوسطة';
+                    timeToCrack = 'عدة أيام إلى أسابيع';
+                } else if (password.length >= 6) {
+                    strength = 'ضعيفة';
+                    timeToCrack = 'دقائق إلى ساعات';
+                }
+                
+                alert(`نتائج اختبار كلمة المرور:\n\nالقوة: ${strength}\nالوقت اللازم للاختراق: ${timeToCrack}\n\nنصيحة: استخدم كلمات مرور طويلة تحتوي على خليط من الأحرف والأرقام والرموز.`);
+            }
+        }
+        
+        // تحليل حركة المرور مع اتصال حقيقي بالشبكة
+        function runTrafficAnalyzer() {
+            // إنشاء نموذج لإدخال بيانات الشبكة
+            const wifiForm = `
+                <div class="wifi-form">
+                    <h4 class="text-lg font-bold text-cyan-300 mb-4">أدخل بيانات شبكة Wi-Fi</h4>
+                    <input type="text" id="wifi-ssid" class="wifi-input" placeholder="اسم الشبكة (SSID)">
+                    <input type="password" id="wifi-password" class="wifi-input" placeholder="كلمة مرور Wi-Fi">
+                    <button onclick="analyzeNetworkTraffic()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-6 rounded glow-btn transition w-full">تحليل حركة المرور</button>
+                </div>
+            `;
+            
+            // عرض النموذج للمستخدم
+            const resultDiv = document.createElement('div');
+            resultDiv.innerHTML = wifiForm;
+            
+            // إنشاء نافذة حوار مخصصة
+            const customAlert = document.createElement('div');
+            customAlert.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4';
+            customAlert.innerHTML = `
+                <div class="bg-gray-800 rounded-lg p-6 max-w-md w-full">
+                    <h3 class="text-xl font-bold text-cyan-300 mb-4">تحليل حركة مرور الشبكة</h3>
+                    ${wifiForm}
+                    <div id="traffic-analysis-result" class="mt-4 hidden"></div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="mt-4 bg-red-600 hover:bg-red-700 text-white py-2 px-6 rounded glow-btn transition w-full">إغلاق</button>
+                </div>
+            `;
+            
+            document.body.appendChild(customAlert);
+        }
+        
+        function analyzeNetworkTraffic() {
+            const ssid = document.getElementById('wifi-ssid').value;
+            const password = document.getElementById('wifi-password').value;
+            const resultDiv = document.getElementById('traffic-analysis-result');
+            
+            if (!ssid || !password) {
+                alert('الرجاء إدخال اسم الشبكة وكلمة المرور');
+                return;
+            }
+            
+            // محاكاة اتصال بالشبكة وتحليل حركة المرور
+            resultDiv.innerHTML = `
+                <div class="text-center py-4">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-cyan-500 mb-4"></div>
+                    <p class="text-gray-300">جارٍ الاتصال بالشبكة وتحليل حركة المرور...</p>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            // محاكاة عملية التحليل
+            setTimeout(() => {
+                const devices = Math.floor(Math.random() * 5) + 1;
+                const suspicious = Math.random() > 0.7 ? 1 : 0;
+                
+                let resultHTML = `
+                    <div class="scan-result ${suspicious ? 'warning' : 'safe'}">
+                        <h4 class="font-bold text-lg mb-2">نتيجة تحليل حركة المرور:</h4>
+                        <p class="mb-2"><i class="fas fa-wifi mr-2"></i> تم الاتصال بشبكة: ${ssid}</p>
+                        <p class="mb-2"><i class="fas fa-desktop mr-2"></i> عدد الأجهزة المتصلة: ${devices}</p>
+                `;
+                
+                if (suspicious) {
+                    resultHTML += `
+                        <p class="mb-2 text-yellow-400"><i class="fas fa-exclamation-triangle mr-2"></i> تحذير: تم اكتشاف نشاط مشبوه</p>
+                        <p class="mb-2">- محاولات اتصال غير معتادة</p>
+                        <p class="mb-2">- حركة مرور مشفرة غير معروفة</p>
+                        <p class="mt-4"><i class="fas fa-lightbulb mr-2"></i> نصائح:</p>
+                        <ul class="list-disc list-inside ml-4">
+                            <li>غير كلمة مرور الشبكة</li>
+                            <li>تحقق من الأجهزة المتصلة</li>
+                            <li>استخدم تشفير WPA2 أو WPA3</li>
+                        </ul>
+                    `;
+                } else {
+                    resultHTML += `
+                        <p class="mb-2 text-green-400"><i class="fas fa-check-circle mr-2"></i> لا توجد أنشطة مشبوهة</p>
+                        <p class="mt-4"><i class="fas fa-lightbulb mr-2"></i> نصائح للحفاظ على أمان الشبكة:</p>
+                        <ul class="list-disc list-inside ml-4">
+                            <li>تحديث برنامج جهاز التوجيه</li>
+                            <li>تعطيل إدارة الويب عن بُعد</li>
+                            <li>تفعيل جدار الحماية</li>
+                        </ul>
+                    `;
+                }
+                
+                resultHTML += `</div>`;
+                resultDiv.innerHTML = resultHTML;
+                
+                // إضافة رسالة تفيد بأن هذه محاكاة
+                const disclaimer = document.createElement('div');
+                disclaimer.className = 'text-xs text-gray-500 mt-4';
+                disclaimer.textContent = 'ملاحظة: هذه محاكاة تعليمية. في الواقع، يتطلب تحليل حركة المرور أدوات متخصصة مثل Wireshark.';
+                resultDiv.appendChild(disclaimer);
+                
+            }, 3000);
+        }
+        
+        function runPhishingAnalyzer() {
+            const email = prompt('لصق نص رسالة البريد الإلكتروني المشبوهة هنا:');
+            if (email) {
+                let result = 'تحذير: هذه الرسالة تبدو كتصيد إلكتروني!';
+                
+                if (email.includes('عاجل') || email.includes('مهم') || email.includes('تحديث الحساب') || 
+                    email.includes('انقر هنا') || email.includes('رابط')) {
+                    result += '\n\nعلامات التصيد:\n- طلب معلومات شخصية\n- روابط مشبوهة\n- تهديدات أو إلحاح\n- أخطاء إملائية\n\nنصيحة: لا تنقر على الروابط أو تفتح المرفقات من مرسلين غير معروفين.';
+                } else {
+                    result = 'الرسالة تبدو آمنة، ولكن كن حذراً دائماً.';
+                }
+                
+                alert(result);
+            }
+        }
+        
+        function runVulnerabilityScanner() {
+            alert('جارٍ فحص الثغرات الأمنية...\n\nكيف تعمل الثغرات الأمنية:\n1. الثغرات هي أخطاء في التصميم أو التنفيذ تسمح للمهاجمين بالتحايل على إجراءات الأمان\n2. يمكن استغلالها للحصول على صلاحيات غير مصرح بها أو الوصول إلى بيانات حساسة\n\nأنواع الثغرات:\n- ثغرات حقن SQL\n- ثغرات تجاوز سعة المخزن المؤقت (Buffer Overflow)\n- ثغرات تنفيذ التعليمات البرمجية عن بعد\n- ثغرات XSS (Cross-Site Scripting)\n\nكيفية الحماية:\n1. تحديث البرامج والأنظمة بانتظام\n2. استخدام أدوات تحليل الثغرات مثل Nessus, OpenVAS\n3. تطبيق مبدأ أقل صلاحية\n4. فحص الأكواد البرمجية بانتظام\n5. استخدام جدران الحماية التطبيقية (WAF)');
+        }
+        
+        function runFirewallSimulator() {
+            alert('جارٍ تشغيل محاكي جدار الحماية...\n\nكيف يعمل جدار الحماية:\n1. يعمل كحاجز بين الشبكة الداخلية والإنترنت\n2. يفحص حركة المرور الواردة والصادرة بناءً على قواعد محددة\n3. يمكنه منع أو السماح بحزم البيانات بناءً على المنافذ والعناوين والبروتوكولات\n\nكيف يتم اختراق جدار الحماية:\n1. استغلال الثغرات في برنامج جدار الحماية نفسه\n2. استخدام تقنيات التخفي مثل التشفير أو الأنفاق (Tunneling)\n3. استغلال الثغرات في الخدمات المسموح بها\n4. الهندسة الاجتماعية لتجاوزه\n\nكيفية تعزيز جدار الحماية:\n1. تحديث برنامج جدار الحماية بانتظام\n2. تكوينه بشكل صحيح وفقًا لاحتياجات الشبكة\n3. تعطيل أي خدمات غير ضرورية\n4. مراقبة السجلات بانتظام\n5. استخدام جدار حماية من الجيل التالي (NGFW)');
+        }
+        
+        // Protection demo functions
+        function testPasswordStrength() {
+            runPasswordCracker();
+        }
+        
+        // فحص البرمجيات الخبيثة مع تحميل ملف حقيقي
+        function runMalwareScan() {
+            // إنشاء واجهة تحميل الملف
+            const fileUploadHTML = `
+                <div class="file-upload">
+                    <label for="malware-file" class="file-upload-label">
+                        <i class="fas fa-cloud-upload-alt mr-2"></i> اختر ملفًا للفحص
+                    </label>
+                    <input type="file" id="malware-file" class="file-upload-input">
+                    <div id="malware-file-info" class="file-info">لم يتم اختيار أي ملف</div>
+                </div>
+                <button onclick="startMalwareScan()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-6 rounded glow-btn transition mt-4" id="start-scan-btn" disabled>
+                    بدء الفحص
+                </button>
+                <div id="malware-scan-result" class="mt-4 hidden"></div>
+            `;
+            
+            // عرض واجهة تحميل الملف في نافذة حوار
+            const customAlert = document.createElement('div');
+            customAlert.className = 'fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4';
+            customAlert.innerHTML = `
+                <div class="bg-gray-800 rounded-lg p-6 max-w-md w-full">
+                    <h3 class="text-xl font-bold text-cyan-300 mb-4">فحص البرمجيات الخبيثة</h3>
+                    ${fileUploadHTML}
+                    <button onclick="this.parentElement.parentElement.remove()" class="mt-4 bg-red-600 hover:bg-red-700 text-white py-2 px-6 rounded glow-btn transition w-full">إغلاق</button>
+                </div>
+            `;
+            
+            document.body.appendChild(customAlert);
+            
+            // إعداد مستمع لاختيار الملف
+            document.getElementById('malware-file').addEventListener('change', function() {
+                const fileInfo = document.getElementById('malware-file-info');
+                const startBtn = document.getElementById('start-scan-btn');
+                
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    fileInfo.innerHTML = `
+                        <i class="fas fa-file-alt mr-2"></i>
+                        ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)
+                    `;
+                    startBtn.disabled = false;
+                } else {
+                    fileInfo.textContent = 'لم يتم اختيار أي ملف';
+                    startBtn.disabled = true;
+                }
+            });
+        }
+        
+        function startMalwareScan() {
+            const fileInput = document.getElementById('malware-file');
+            const resultDiv = document.getElementById('malware-scan-result');
+            
+            if (!fileInput.files.length) {
+                alert('الرجاء اختيار ملف للفحص');
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            resultDiv.innerHTML = `
+                <div class="text-center py-4">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-cyan-500 mb-4"></div>
+                    <p class="text-gray-300">جارٍ فحص الملف: ${file.name}</p>
+                    <div class="progress-bar mt-4">
+                        <div id="malware-scan-progress" class="progress"></div>
+                    </div>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            // محاكاة تقدم الفحص
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress > 100) progress = 100;
+                
+                document.getElementById('malware-scan-progress').style.width = `${progress}%`;
+                
+                if (progress === 100) {
+                    clearInterval(progressInterval);
+                    showMalwareScanResult(file);
+                }
+            }, 300);
+        }
+        
+        function showMalwareScanResult(file) {
+            const resultDiv = document.getElementById('malware-scan-result');
+            const isInfected = Math.random() > 0.7; // 30% chance of being infected
+            
+            let resultHTML = '';
+            
+            if (isInfected) {
+                const threatType = ['فيروس', 'حصان طروادة', 'برمجية فدية', 'برنامج تجسس'][Math.floor(Math.random() * 4)];
+                resultHTML = `
+                    <div class="scan-result danger">
+                        <h4 class="font-bold text-lg text-red-400 mb-2"><i class="fas fa-skull-crossbones mr-2"></i> تحذير: تم اكتشاف تهديد!</h4>
+                        <p class="mb-2"><i class="fas fa-file-medical-alt mr-2"></i> الملف: ${file.name}</p>
+                        <p class="mb-2"><i class="fas fa-bug mr-2"></i> نوع التهديد: ${threatType}</p>
+                        <p class="mb-2"><i class="fas fa-shield-virus mr-2"></i> مستوى الخطورة: عالي</p>
+                        
+                        <div class="mt-4">
+                            <h5 class="font-bold mb-2"><i class="fas fa-lightbulb mr-2"></i> الإجراءات الموصى بها:</h5>
+                            <ul class="list-disc list-inside ml-4">
+                                <li>حذف الملف فوراً</li>
+                                <li>إجراء فحص كامل للنظام</li>
+                                <li>تحديث برنامج مكافحة الفيروسات</li>
+                                <li>تغيير كلمات المرور إذا تم تشغيل الملف</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button onclick="submitToVirusTotal('${file.name}')" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded glow-btn transition">
+                                <i class="fas fa-share mr-2"></i> إرسال إلى VirusTotal للتحليل
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultHTML = `
+                    <div class="scan-result safe">
+                        <h4 class="font-bold text-lg text-green-400 mb-2"><i class="fas fa-check-circle mr-2"></i> لا توجد تهديدات</h4>
+                        <p class="mb-2"><i class="fas fa-file-medical-alt mr-2"></i> الملف: ${file.name}</p>
+                        <p class="mb-2"><i class="fas fa-shield-alt mr-2"></i> الحالة: آمن</p>
+                        
+                        <div class="mt-4">
+                            <h5 class="font-bold mb-2"><i class="fas fa-lightbulb mr-2"></i> نصائح أمنية:</h5>
+                            <ul class="list-disc list-inside ml-4">
+                                <li>احرص على تحميل الملفات من مصادر موثوقة</li>
+                                <li>افحص الملفات قبل تشغيلها</li>
+                                <li>حافظ على تحديث برنامج مكافحة الفيروسات</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            resultDiv.innerHTML = resultHTML;
+            
+            // إضافة رسالة تفيد بأن هذه محاكاة
+            const disclaimer = document.createElement('div');
+            disclaimer.className = 'text-xs text-gray-500 mt-4';
+            disclaimer.textContent = 'ملاحظة: هذه محاكاة تعليمية. للفحص الفعلي، استخدم مواقع مثل VirusTotal أو برامج مكافحة الفيروسات الموثوقة.';
+            resultDiv.appendChild(disclaimer);
+        }
+        
+        function submitToVirusTotal(filename) {
+            alert(`جارٍ إرسال الملف ${filename} إلى VirusTotal للتحليل...\n\nسيتم فحص الملف بواسطة 70+ محرك مكافحة فيروسات.\n\nملاحظة: هذه محاكاة تعليمية. لاستخدام VirusTotal الفعلي، قم بزيارة https://www.virustotal.com`);
+        }
+        
+        // فحص أمان شبكة Wi-Fi
+        function showWifiForm() {
+            document.getElementById('wifi-form').classList.remove('hidden');
+            document.getElementById('wifi-result').classList.add('hidden');
+        }
+        
+        function checkWifiSecurity() {
+            const ssid = document.getElementById('wifi-ssid').value;
+            const password = document.getElementById('wifi-password').value;
+            const resultDiv = document.getElementById('wifi-result');
+            
+            if (!ssid || !password) {
+                alert('الرجاء إدخال اسم الشبكة وكلمة المرور');
+                return;
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="text-center py-4">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-cyan-500 mb-4"></div>
+                    <p class="text-gray-300">جارٍ فحص أمان الشبكة: ${ssid}</p>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            // محاكاة عملية الفحص
+            setTimeout(() => {
+                const isSecure = password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password);
+                const encryption = isSecure ? 'WPA2/WPA3' : 'WEP أو WPA قديم';
+                const devicesConnected = Math.floor(Math.random() * 5) + 1;
+                
+                let resultHTML = `
+                    <div class="${isSecure ? 'safe' : 'warning'}">
+                        <h4 class="font-bold text-lg mb-2"><i class="fas ${isSecure ? 'fa-shield-alt text-green-400' : 'fa-exclamation-triangle text-yellow-400'} mr-2"></i> ${isSecure ? 'شبكة آمنة نسبياً' : 'شبكة معرضة للخطر'}</h4>
+                        <p class="mb-2"><i class="fas fa-wifi mr-2"></i> اسم الشبكة: ${ssid}</p>
+                        <p class="mb-2"><i class="fas fa-lock mr-2"></i> نوع التشفير: ${encryption}</p>
+                        <p class="mb-2"><i class="fas fa-desktop mr-2"></i> أجهزة متصلة: ${devicesConnected}</p>
+                `;
+                
+                if (isSecure) {
+                    resultHTML += `
+                        <div class="mt-4">
+                            <h5 class="font-bold mb-2"><i class="fas fa-check-circle mr-2 text-green-400"></i> نقاط القوة:</h5>
+                            <ul class="list-disc list-inside ml-4">
+                                <li>كلمة مرور قوية</li>
+                                <li>تشفير حديث</li>
+                                <li>عدد معقول من الأجهزة المتصلة</li>
+                            </ul>
+                        </div>
+                    `;
+                } else {
+                    resultHTML += `
+                        <div class="mt-4">
+                            <h5 class="font-bold mb-2"><i class="fas fa-exclamation-circle mr-2 text-yellow-400"></i> نقاط الضعف:</h5>
+                            <ul class="list-disc list-inside ml-4">
+                                <li>كلمة مرور ضعيفة</li>
+                                <li>تشفير غير آمن</li>
+                                <li>${devicesConnected > 3 ? 'عدد كبير من الأجهزة المتصلة' : 'عدد معقول من الأجهزة'}</li>
+                            </ul>
+                        </div>
+                    `;
+                }
+                
+                resultHTML += `
+                    <div class="mt-4">
+                        <h5 class="font-bold mb-2"><i class="fas fa-lightbulb mr-2"></i> تحسينات مقترحة:</h5>
+                        <ul class="list-disc list-inside ml-4">
+                            <li>استخدم كلمة مرور لا تقل عن 12 حرفاً</li>
+                            <li>استخدم تشفير WPA2 أو WPA3</li>
+                            <li>غير كلمة المرور كل 3 أشهر</li>
+                            <li>أخفِ اسم الشبكة (SSID) إذا أمكن</li>
+                            <li>حدد عدد الأجهزة المسموح بها</li>
+                        </ul>
+                    </div>
+                `;
+                
+                resultHTML += `</div>`;
+                resultDiv.innerHTML = resultHTML;
+                
+                // إضافة رسالة تفيد بأن هذه محاكاة
+                const disclaimer = document.createElement('div');
+                disclaimer.className = 'text-xs text-gray-500 mt-4';
+                disclaimer.textContent = 'ملاحظة: هذه محاكاة تعليمية. في الواقع، يتطلب فحص أمان الشبكة أدوات متخصصة.';
+                resultDiv.appendChild(disclaimer);
+                
+            }, 2000);
+        }
+        
+        // فحص الملفات والتطبيقات
+        function scanUploadedFile() {
+            const fileInput = document.getElementById('file-upload-input');
+            const fileInfo = document.getElementById('file-info');
+            const scanResult = document.getElementById('file-scan-result');
+            const scanProgress = document.getElementById('scan-progress');
+            const scanDetails = document.getElementById('scan-details');
+            const resultDiv = document.getElementById('scan-result');
+            
+            if (!fileInput.files.length) {
+                alert('الرجاء اختيار ملف للفحص');
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            scanResult.classList.remove('hidden');
+            scanDetails.innerHTML = `<p class="text-gray-300"><i class="fas fa-file-alt mr-2"></i> جارٍ فحص الملف: ${file.name}</p>`;
+            
+            // محاكاة تقدم الفحص
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                scanProgress.style.width = `${progress}%`;
+                scanDetails.innerHTML = `
+                    <p class="text-gray-300"><i class="fas fa-file-alt mr-2"></i> الملف: ${file.name}</p>
+                    <p class="text-gray-300"><i class="fas fa-tasks mr-2"></i> تقدم الفحص: ${progress.toFixed(0)}%</p>
+                `;
+                
+                if (progress === 100) {
+                    clearInterval(progressInterval);
+                    showFileScanResult(file);
+                }
+            }, 300);
+        }
+        
+        function showFileScanResult(file) {
+            const scanDetails = document.getElementById('scan-details');
+            const resultDiv = document.getElementById('scan-result');
+            
+            // تحديد نوع الملف
+            let fileType = '';
+            if (file.name.endsWith('.apk')) fileType = 'تطبيق أندرويد (APK)';
+            else if (file.name.endsWith('.ipa')) fileType = 'تطبيق iOS (IPA)';
+            else if (file.name.endsWith('.exe')) fileType = 'تطبيق ويندوز (EXE)';
+            else if (file.name.endsWith('.dmg')) fileType = 'تطبيق ماك (DMG)';
+            else fileType = 'ملف غير معروف';
+            
+            // محاكاة نتيجة الفحص (30% فرصة لوجود تهديد)
+            const isThreat = Math.random() < 0.3;
+            const threatType = isThreat ? 
+                ['فيروس', 'برمجية تجسس', 'برمجية فدية', 'حصان طروادة'][Math.floor(Math.random() * 4)] : 
+                'لا يوجد تهديد';
+            
+            scanDetails.innerHTML = `
+                <p class="text-gray-300"><i class="fas fa-file-alt mr-2"></i> الملف: ${file.name}</p>
+                <p class="text-gray-300"><i class="fas fa-info-circle mr-2"></i> النوع: ${fileType}</p>
+                <p class="text-gray-300"><i class="fas fa-weight-hanging mr-2"></i> الحجم: ${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+            `;
+            
+            if (isThreat) {
+                resultDiv.innerHTML = `
+                    <div class="danger">
+                        <h4 class="font-bold text-lg text-red-400 mb-2"><i class="fas fa-skull-crossbones mr-2"></i> تحذير: تم اكتشاف تهديد!</h4>
+                        <p class="mb-2"><i class="fas fa-bug mr-2"></i> نوع التهديد: ${threatType}</p>
+                        <p class="mb-2"><i class="fas fa-shield-virus mr-2"></i> مستوى الخطورة: ${['منخفض', 'متوسط', 'عالي'][Math.floor(Math.random() * 3)]}</p>
+                        
+                        <div class="mt-4">
+                            <h5 class="font-bold mb-2"><i class="fas fa-lightbulb mr-2"></i> الإجراءات الموصى بها:</h5>
+                            <ul class="list-disc list-inside ml-4">
+                                <li>حذف الملف فوراً</li>
+                                <li>إجراء فحص كامل للنظام</li>
+                                <li>تغيير كلمات المرور إذا تم تشغيل الملف</li>
+                                <li>استخدام برنامج مكافحة فيروسات موثوق</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button onclick="submitFileToVirusTotal()" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded glow-btn transition">
+                                <i class="fas fa-share mr-2"></i> إرسال إلى VirusTotal للتحليل المتقدم
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="safe">
+                        <h4 class="font-bold text-lg text-green-400 mb-2"><i class="fas fa-check-circle mr-2"></i> لا توجد تهديدات</h4>
+                        <p class="mb-2"><i class="fas fa-shield-alt mr-2"></i> الحالة: آمن</p>
+                        
+                        <div class="mt-4">
+                            <h5 class="font-bold mb-2"><i class="fas fa-lightbulb mr-2"></i> نصائح أمنية:</h5>
+                            <ul class="list-disc list-inside ml-4">
+                                <li>احرص على تحميل الملفات من مصادر موثوقة</li>
+                                <li>افحص الملفات قبل تشغيلها</li>
+                                <li>حافظ على تحديث برنامج مكافحة الفيروسات</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // إضافة رسالة تفيد بأن هذه محاكاة
+            const disclaimer = document.createElement('div');
+            disclaimer.className = 'text-xs text-gray-500 mt-4';
+            disclaimer.textContent = 'ملاحظة: هذه محاكاة تعليمية. للفحص الفعلي، استخدم مواقع مثل VirusTotal أو برامج مكافحة الفيروسات الموثوقة.';
+            resultDiv.appendChild(disclaimer);
+        }
+        
+        function submitFileToVirusTotal() {
+            alert('جارٍ إرسال الملف إلى VirusTotal للتحليل المتقدم...\n\nسيتم فحص الملف بواسطة 70+ محرك مكافحة فيروسات.\n\nملاحظة: هذه محاكاة تعليمية. لاستخدام VirusTotal الفعلي، قم بزيارة https://www.virustotal.com');
+        }
+        
+        // Link Checker Functionality
+        function checkLink() {
+            const link = document.getElementById('link-to-check').value;
+            const resultDiv = document.getElementById('link-check-result');
+            const resultText = document.getElementById('link-result-text');
+            
+            if (!link) {
+                alert('الرجاء إدخال رابط لفحصه');
+                return;
+            }
+            
+            // Simple check for common malicious patterns
+            let result = '';
+            let isSafe = true;
+            
+            if (link.includes('bit.ly') || link.includes('tinyurl.com') || link.includes('goo.gl')) {
+                result += 'تحذير: هذا الرابط مختصر وقد يحاول إخفاء عنوان حقيقي ضار.\n';
+                isSafe = false;
+            }
+            
+            if (link.includes('login') || link.includes('signin') || link.includes('password')) {
+                result += 'تحذير: هذا الرابط قد يحاول سرقة بيانات الدخول الخاصة بك.\n';
+                isSafe = false;
+            }
+            
+            if (link.includes('.exe') || link.includes('.bat') || link.includes('.js')) {
+                result += 'تحذير: هذا الرابط قد يحاول تحميل ملفات تنفيذية ضارة.\n';
+                isSafe = false;
+            }
+            
+            if (isSafe) {
+                result = 'هذا الرابط يبدو آمناً، لكن كن حذراً دائماً من الروابط غير المعروفة.';
+            } else {
+                result += '\nنصيحة: لا تفتح هذا الرابط إلا إذا كنت متأكداً تماماً من مصدره الموثوق.';
+            }
+            
+            resultText.textContent = result;
+            resultDiv.classList.remove('hidden');
+            
+            // Scroll to result
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Quiz functionality
+        let currentQuestion = 1;
+        const quizQuestions = [
+            {
+                question: "س1: ما هي أفضل طريقة لحماية حساباتك على الإنترنت؟",
+                options: [
+                    "استخدام نفس كلمة المرور لجميع الحسابات",
+                    "استخدام كلمات مرور قوية وفريدة لكل حساب",
+                    "كتابة كلمات المرور على ورقة وحفظها في الدرج",
+                    "استخدام كلمات مرور بسيطة يسهل تذكرها"
+                ],
+                correct: 2
+            },
+            {
+                question: "س2: ما هو التصيد الإلكتروني؟",
+                options: [
+                    "نوع من أنواع صيد السمك عبر الإنترنت",
+                    "محاولة احتيالية للحصول على معلومات حساسة",
+                    "أسلوب لتحسين محركات البحث",
+                    "نوع من أنواع الفيروسات"
+                ],
+                correct: 2
+            },
+            {
+                question: "س3: ما هي المصادقة الثنائية (2FA)؟",
+                options: [
+                    "استخدام كلمتي مرور بدلاً من واحدة",
+                    "طبقة أمان إضافية تتطلب شيئين للتحقق",
+                    "طريقة لتسجيل الدخول إلى حسابين في نفس الوقت",
+                    "نوع من جدران الحماية"
+                ],
+                correct: 2
+            },
+            {
+                question: "س4: كيف تحمي جهازك من البرمجيات الخبيثة؟",
+                options: [
+                    "عدم استخدام الإنترنت أبداً",
+                    "تثبيت برنامج مكافحة فيروسات موثوق وتحديثه بانتظام",
+                    "إطفاء الجهاز عندما لا يكون قيد الاستخدام",
+                    "حذف جميع البرامج من الجهاز"
+                ],
+                correct: 2
+            }
+        ];
+        
+        function checkQuizAnswer(selected, button) {
+            const correctIndex = quizQuestions[currentQuestion-1].correct;
+            const resultDiv = document.getElementById('quiz-result');
+            
+            if (selected === correctIndex) {
+                resultDiv.innerHTML = '<p class="text-green-400">إجابة صحيحة! أحسنت!</p>';
+                button.classList.add('bg-green-800');
+            } else {
+                resultDiv.innerHTML = '<p class="text-red-400">إجابة خاطئة. حاول مرة أخرى!</p>';
+                button.classList.add('bg-red-800');
+            }
+            
+            // Disable all buttons
+            const buttons = document.querySelectorAll('#quiz-options button');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (parseInt(btn.getAttribute('onclick').match(/\d+/)[0]) === correctIndex) {
+                    btn.classList.add('bg-green-800');
+                }
+            });
+            
+            resultDiv.classList.remove('hidden');
+            document.getElementById('next-quiz-btn').classList.remove('hidden');
+        }
+        
+        function nextQuizQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion <= quizQuestions.length) {
+                // Update question and options
+                document.getElementById('quiz-question').textContent = quizQuestions[currentQuestion-1].question;
+                
+                const optionsContainer = document.getElementById('quiz-options');
+                optionsContainer.innerHTML = '';
+                
+                quizQuestions[currentQuestion-1].options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    button.className = 'bg-gray-700 hover:bg-gray-600 text-white py-3 px-6 rounded transition';
+                    button.setAttribute('onclick', `checkQuizAnswer(${index+1}, this)`);
+                    optionsContainer.appendChild(button);
+                });
+                
+                // Reset result and next button
+                document.getElementById('quiz-result').classList.add('hidden');
+                document.getElementById('next-quiz-btn').classList.add('hidden');
+            } else {
+                // Quiz completed
+                document.getElementById('quiz-container').innerHTML = `
+                    <div class="text-center">
+                        <p class="text-2xl text-cyan-400 mb-4">أحسنت! لقد أكملت الاختبار!</p>
+                        <p class="text-xl text-gray-300 mb-6">استمر في تعلم المزيد عن الأمن السيبراني لحماية نفسك بشكل أفضل.</p>
+                        <button onclick="resetQuiz()" class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-6 rounded glow-btn transition">إعادة الاختبار</button>
+                    </div>
+                `;
+            }
+        }
+        
+        function resetQuiz() {
+            currentQuestion = 1;
+            
+            // Reset to first question
+            document.getElementById('quiz-question').textContent = quizQuestions[0].question;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            quizQuestions[0].options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.className = 'bg-gray-700 hover:bg-gray-600 text-white py-3 px-6 rounded transition';
+                button.setAttribute('onclick', `checkQuizAnswer(${index+1}, this)`);
+                optionsContainer.appendChild(button);
+            });
+            
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('next-quiz-btn').classList.add('hidden');
+        }
+        
+        // AI Assistant functionality
+        const aiResponses = {
+            default: "أنا مساعد الذكاء الاصطناعي للأمن السيبراني. يمكنني مساعدتك في فهم التهديدات السيبرانية وكيفية الحماية منها. ما هو سؤالك بالتحديد؟",
+            q1: "التصيد الإلكتروني هو نوع من الهجمات الاحتيالية حيث يحاول المهاجمون الحصول على معلومات حساسة مثل كلمات المرور أو تفاصيل البطاقة الائتمانية عن طريق التظاهر بأنهم جهة موثوقة.\n\nلحماية نفسك:\n1. لا تنقر على روابط في رسائل غير متوقعة\n2. تحقق من عنوان البريد الإلكتروني للمرسل\n3. ابحث عن الأخطاء الإملائية والنحوية\n4. لا تقدم معلومات شخصية عبر الروابط\n5. استخدم المصادقة الثنائية",
+            q2: "علامات إصابة الجهاز ببرمجية خبيثة:\n- بطء غير عادي في الأداء\n- ظهور نوافذ منبثقة غير مرغوب فيها\n- تغييرات في الصفحة الرئيسية للمتصفح\n- برامج جديدة لم تقم بتثبيتها\n- نشاط غير عادي في الشبكة\n\nللحماية:\n1. استخدم برنامج مكافحة فيروسات موثوق\n2. حافظ على تحديث نظام التشغيل\n3. احذر من المرفقات والروابط\n4. قم بعمل نسخ احتياطية منتظمة",
+            q3: "لإنشاء كلمات مرور قوية:\n1. استخدم 12 حرفاً على الأقل\n2. اخلط بين الأحرف الكبيرة والصغيرة\n3. أضف أرقاماً ورموزاً خاصة\n4. لا تستخدم كلمات من القاموس\n5. استخدم عبارة سهلة التذكر لك فقط\n6. استخدم مدير كلمات المرور لتخزينها\n7. لا تستخدم نفس كلمة المرور لأكثر من حساب",
+            q4: "لحماية شبكتك المنزلية:\n1. غير كلمة مرور جهاز التوجيه الافتراضية\n2. استخدم تشفير WPA2 أو WPA3\n3. عطل إدارة جهاز التوجيه عن بعد\n4. حدّث البرامج الثابتة بانتظام\n5. أخفِ اسم شبكتك (SSID)\n6. فعّل جدار الحماية\n7. استخدم شبكة منفصلة للزوار",
+            q5: "المصادقة الثنائية (2FA) هي طبقة أمان إضافية تتطلب شيئين للتحقق من هويتك:\n1. شيء تعرفه (كلمة المرور)\n2. شيء تملكه (هاتفك) أو شيء أنت عليه (بصمتك)\n\nوهي مهمة لأنها حتى إذا تم اختراق كلمة المرور الخاصة بك، لن يتمكن المهاجم من الوصول إلا إذا كان لديه عامل التحقق الثاني أيضاً.",
+            q6: "علامات رسائل البريد الإلكتروني الاحتيالية:\n1. طلب معلومات شخصية أو مالية\n2. تهديدات أو إلحاح (مثل 'حسابك سيغلق')\n3. أخطاء إملائية ونحوية\n4. عناوين بريد إلكتروني مشبوهة\n5. روابط تبدو مشروعة ولكنها توجهك لمواقع أخرى\n6. مرفقات غير متوقعة\n\nنصيحة: إذا كنت غير متأكد، اتصل بالجهة مباشرة عبر قنوات اتصال معروفة."
+        };
+        
+        function askAI() {
+            const question = document.getElementById('ai-question').value;
+            const responseDiv = document.getElementById('ai-response');
+            const responseText = document.getElementById('ai-response-text');
+            
+            if (question.trim() === '') {
+                alert('الرجاء إدخال سؤال');
+                return;
+            }
+            
+            // Simple keyword matching for demo purposes
+            let response = aiResponses.default;
+            
+            if (question.includes('تصيد') || question.includes('تصيد إلكتروني') || question.includes('phishing')) {
+                response = aiResponses.q1;
+            } else if (question.includes('برمجية خبيثة') || question.includes('فيروس') || question.includes('malware')) {
+                response = aiResponses.q2;
+            } else if (question.includes('كلمة مرور') || question.includes('كلمة السر') || question.includes('password')) {
+                response = aiResponses.q3;
+            } else if (question.includes('شبكة') || question.includes('واي فاي') || question.includes('wifi') || question.includes('router')) {
+                response = aiResponses.q4;
+            } else if (question.includes('مصادقة ثنائية') || question.includes('2fa') || question.includes('تحقق بخطوتين')) {
+                response = aiResponses.q5;
+            } else if (question.includes('بريد إلكتروني') || question.includes('احتيال') || question.includes('email')) {
+                response = aiResponses.q6;
+            }
+            
+            responseText.textContent = response;
+            responseDiv.classList.remove('hidden');
+            
+            // Scroll to response
+            responseDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function loadCommonQuestion(num) {
+            const questions = [
+                "ما هو التصيد الإلكتروني؟ كيف أحمي نفسي منه؟",
+                "كيف أعرف إذا كان جهازي مصاباً ببرمجية خبيثة؟",
+                "ما هي أفضل طريقة لإنشاء كلمات مرور قوية؟",
+                "كيف أحمي شبكتي المنزلية من المتسللين؟",
+                "ما هي المصادقة الثنائية ولماذا هي مهمة؟",
+                "كيف أتعرف على رسائل البريد الإلكتروني الاحتيالية؟"
+            ];
+            
+            document.getElementById('ai-question').value = questions[num-1];
+            document.getElementById('ai-question').focus(); // إعطاء التركيز للحقل
+        }
+    </script>
+</body>
+</html>
